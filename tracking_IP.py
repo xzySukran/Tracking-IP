@@ -248,7 +248,7 @@ def get_geoip(ip_address):
     print_report(ip_address, results)
 
     print(f"\n{Y}| ©OwnerCode by RazorXzy")
-    print(f"   ↳ github : https://github.com/muhammadsukran")
+    print(f"   ↳ github : https://github.com/xzySukran")
     print(f"      ↳ M.SU{W}")
 
 
