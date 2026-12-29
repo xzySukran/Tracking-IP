@@ -1,42 +1,34 @@
 #!/bin/bash
+# Installer untuk Debian/Ubuntu/Kali (apt)
+set -e
 
 # Warna untuk output
 GREEN='\033[0;32m'
+RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-# Menampilkan pesan awal
+# Pindah ke folder script, supaya bisa dijalankan dari folder mana pun
+cd "$(dirname "$0")"
+
 echo -e "${GREEN}Memulai proses instalasi...${NC}"
 
-# Memperbarui repository paket
-echo -e "${GREEN}Memperbarui repository...${NC}"
-sudo apt update -y
-
-# Memastikan Python3 sudah terinstall
-if ! command -v python3 &> /dev/null
+if python3 -c "import requests" &> /dev/null
 then
-    echo -e "${GREEN}Python3 tidak ditemukan, menginstall Python3...${NC}"
-    sudo apt install python3 -y
+    echo -e "${GREEN}Python3 dan requests sudah terinstall.${NC}"
 else
-    echo -e "${GREEN}Python3 sudah terinstall.${NC}"
+    # requests dipasang lewat apt, karena pip3 install ditolak di
+    # Debian 12+/Ubuntu 23.04+ (externally-managed-environment)
+    echo -e "${GREEN}Menginstall Python3 dan requests...${NC}"
+    sudo apt update
+    sudo apt install -y python3 python3-requests
+
+    if ! python3 -c "import requests" &> /dev/null
+    then
+        echo -e "${RED}Instalasi gagal: requests tidak bisa dipakai oleh $(command -v python3).${NC}" >&2
+        exit 1
+    fi
 fi
 
-# Memastikan pip sudah terinstall
-if ! command -v pip3 &> /dev/null
-then
-    echo -e "${GREEN}pip3 tidak ditemukan, menginstall pip3...${NC}"
-    sudo apt install python3-pip -y
-else
-    echo -e "${GREEN}pip3 sudah terinstall.${NC}"
-fi
-
-# Menginstall dependensi requests
-echo -e "${GREEN}Menginstall pustaka Python yang diperlukan (requests)...${NC}"
-pip3 install requests
-
-# Memberikan izin eksekusi pada file script tracking_IP.py
-echo -e "${GREEN}Memberikan izin eksekusi pada file tracking_IP.py...${NC}"
 chmod +x tracking_IP.py
 
-# Menampilkan pesan akhir
 echo -e "${GREEN}Instalasi selesai! Jalankan program dengan perintah: python3 tracking_IP.py${NC}"
-
