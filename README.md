@@ -1,112 +1,71 @@
 ![---](https://i.ibb.co.com/rMF8ddK/1aed4704-7d43-4a53-b654-d8b3a25d4f24.webp)
 
-## Bahasa indonesia
-# Tracking IP Installation and Usage Guide
+# Tracking IP v2.0
 
-## Deskripsi
-Script ini berfungsi untuk melacak alamat IP menggunakan pustaka Python `requests`. Anda dapat menjalankan script ini untuk melakukan pelacakan IP dengan mudah.
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
 
-## Prasyarat
-Sebelum menjalankan script ini, pastikan Anda telah menginstal:
-- **Python3** - sebagai interpreter bahasa pemrograman Python.
-- **pip3** - untuk mengelola pustaka Python.
+## Bahasa Indonesia
 
-Script instalasi secara otomatis akan memeriksa dan menginstal dependensi yang dibutuhkan.
+Tool untuk memperkirakan lokasi alamat IP publik dengan membandingkan 4 sumber data.
 
-## Cara Instalasi
+### Instalasi (Debian/Ubuntu/Kali)
 
-1. **Unduh repositori ini** dan pindah ke direktori unduhan.
-2. Berikan izin eksekusi pada file `install.sh` dan jalankan untuk menginstal semua dependensi yang diperlukan.
+```bash
+git clone https://github.com/xzySukran/Tracking-IP.git
+cd Tracking-IP
+bash install.sh
+```
 
-   <div>
-   <pre><code>chmod +x install.sh</code></pre>
-   <button onclick="navigator.clipboard.writeText('chmod +x install.sh')">Copy</button>
-   </div>
+### Menjalankan
 
-   <div>
-   <pre><code>./install.sh</code></pre>
-   <button onclick="navigator.clipboard.writeText('./install.sh')">Copy</button>
-   </div>
+```bash
+python3 tracking_IP.py
+```
 
-3. Setelah instalasi selesai, Anda dapat menjalankan script utama `tracking_IP.py` dengan perintah:
+### Yang baru di v2.0
 
-   <div>
-   <pre><code>python3 tracking_IP.py</code></pre>
-   <button onclick="navigator.clipboard.writeText('python3 tracking_IP.py')">Copy</button>
-   </div>
+- Memeriksa 4 sumber sekaligus: ipinfo.io, ip-api.com, ipwho.is, freeipapi.com
+- Memilih lokasi yang didukung sumber terbanyak dalam radius 50 km
+- Tingkat keyakinan: `HIGH`, `MEDIUM`, `LOW`
+- Peringatan untuk VPN/proxy, hosting, dan jaringan seluler
+- Mendukung IPv6
+- Tetap berjalan walau sebagian sumber gagal
 
-## Perintah Cepat
+### Batasan
 
-<div>
-<pre><code>chmod +x install.sh</code></pre>
-<button onclick="navigator.clipboard.writeText('chmod +x install.sh')">Copy</button>
-</div>
-
-<div>
-<pre><code>./install.sh</code></pre>
-<button onclick="navigator.clipboard.writeText('./install.sh')">Copy</button>
-</div>
-
-<div>
-<pre><code>python3 tracking_IP.py</code></pre>
-<button onclick="navigator.clipboard.writeText('python3 tracking_IP.py')">Copy</button>
-</div>
+- Lokasi IP adalah perkiraan area kota atau ISP, bukan alamat rumah atau posisi GPS.
+- `HIGH` berarti sumber-sumbernya sepakat, bukan jaminan lokasinya benar.
+- IP yang dicek dikirim ke keempat layanan di atas. ip-api.com versi gratis memakai HTTP tanpa enkripsi dan hanya boleh untuk pemakaian non-komersial.
 
 ## English
-# Tracking IP Installation and Usage Guide
 
-## Description
-This script is used to track IP addresses using the `requests` library in Python. You can easily run this script to perform IP tracking.
+Estimates the location of a public IP address by comparing 4 data sources.
 
-## Prerequisites
-Before running this script, make sure you have installed:
-- **Python3** - as the Python interpreter.
-- **pip3** - for managing Python libraries.
+### Installation (Debian/Ubuntu/Kali)
 
-The installation script will automatically check for and install any required dependencies.
+```bash
+git clone https://github.com/xzySukran/Tracking-IP.git
+cd Tracking-IP
+bash install.sh
+```
 
-## Installation Steps
+### Usage
 
-1. **Download this repository** and navigate to the downloaded directory.
-2. Grant execute permission to `install.sh` and run it to install all necessary dependencies.
+```bash
+python3 tracking_IP.py
+```
 
-   <div>
-   <pre><code>chmod +x install.sh</code></pre>
-   <button onclick="navigator.clipboard.writeText('chmod +x install.sh')">Copy</button>
-   </div>
+### New in v2.0
 
-   <div>
-   <pre><code>./install.sh</code></pre>
-   <button onclick="navigator.clipboard.writeText('./install.sh')">Copy</button>
-   </div>
+- Checks 4 sources at once: ipinfo.io, ip-api.com, ipwho.is, freeipapi.com
+- Picks the location backed by the most sources within 50 km
+- Confidence level: `HIGH`, `MEDIUM`, `LOW`
+- Warnings for VPN/proxy, hosting and mobile networks
+- IPv6 support
+- Keeps working when some sources fail
 
-3. After the installation completes, you can run the main script `tracking_IP.py` with the command:
+### Limitations
 
-   <div>
-   <pre><code>python3 tracking_IP.py</code></pre>
-   <button onclick="navigator.clipboard.writeText('python3 tracking_IP.py')">Copy</button>
-   </div>
-
-## Quick Commands
-
-Use the following commands in the terminal:
-
-<div>
-<pre><code>chmod +x install.sh</code></pre>
-<button onclick="navigator.clipboard.writeText('chmod +x install.sh')">Copy</button>
-</div>
-
-<div>
-<pre><code>./install.sh</code></pre>
-<button onclick="navigator.clipboard.writeText('./install.sh')">Copy</button>
-</div>
-
-<div>
-<pre><code>python3 tracking_IP.py</code></pre>
-<button onclick="navigator.clipboard.writeText('python3 tracking_IP.py')">Copy</button>
-</div>
-
-## Installation
-The "Copy" button next to each command will help you quickly copy them to your terminal.
-
-Thank you for using this script!
+- IP location is an estimate of the city or ISP area, not a home address or GPS position.
+- `HIGH` means the sources agree, not that the location is guaranteed to be right.
+- The IP you check is sent to all four services. The free ip-api.com endpoint uses unencrypted HTTP and is for non-commercial use only.
